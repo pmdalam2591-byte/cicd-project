@@ -3,7 +3,7 @@ provider "google" {
   region  = "asia-south1"
 }
 
-resource "google_compute_instance" "vm" {
+resource "google_compute_instance" "vm-parwez" {
   name = "vm-terraform"
   machine_type = "e2-micro"
   zone = "asia-south1-a"
@@ -11,7 +11,7 @@ resource "google_compute_instance" "vm" {
 
   boot_disk {
     initialize_params {
-      image "debian-cloud/debian-12"
+      image = "debian-cloud/debian-12"
       size = 10
     }
   }
