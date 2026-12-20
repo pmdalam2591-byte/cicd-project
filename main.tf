@@ -3,8 +3,21 @@ provider "google" {
   region  = "asia-south1"
 }
 
-resource "google_storage_bucket" "demo_bucket" {
-  name          = "khaanakart-parwez-cicd-demo-bucket"
-  location      = "ASIA-SOUTH1"
-  force_destroy = true
+resource "google_compute_instance" "vm" {
+  name = "vm-terraform"
+  machine_type = "e2-micro"
+  zone = "asia-south1-a"
+
+
+  boot_disk {
+    initialize_params {
+      image "debian-cloud/debian-12"
+      size = 10
+    }
+  }
+  network_interface {
+    network = "default"
+    access_config {}
+  }
 }
+
