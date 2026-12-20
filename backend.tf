@@ -5,7 +5,7 @@ terraform {
 
     }
   }
-}
-backend "gcs" {
-  bucket = "cicd-newproject"
+  backend "gcs" {
+    bucket = "cicd-newproject"
+  }
 }
